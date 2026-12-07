@@ -1,6 +1,32 @@
 # SINTA COMPASS
 
-Centralized Online Manual for Procedures and Student Services for the PUP Santa Maria, Bulacan BSIT pilot. Group 2 · ELEC IT-FE1.
+The **Centralized Online Manual for Procedures and Student Services** helps students at PUP Santa Maria, Bulacan plan a campus office visit. A student who loses an ID, for example, can search for “lost ID” and open one guide to see which office to visit, what to bring, what the replacement costs, and how long processing takes.
+
+Group 2 built the manual for the BSIT pilot in ELEC IT-FE1. Its goal is for a student to find the right guide in under one minute, starting from a single campus QR code or web address.
+
+## What students can do
+
+- Search by service, office, keyword, or wording in the steps. Combine a search with an office filter to narrow the results.
+- Open a guide on a phone without installing an app or signing in. Each guide has a shareable link, requirements checklist, numbered steps, and office reminders.
+- Continue to a partner system when the service requires a transaction. Group 1 manages appointment booking, Group 5 manages request tracking, and Group 3 manages Lost & Found. Each link becomes available when its destination is confirmed.
+
+## Pilot coverage and review status
+
+The seed collection covers 11 services across seven offices. Six entries contain gathered procedures for office review. Five await content validation. The public directory displays a guide once its office signs off and a collaborator marks it approved.
+
+| Campus office | Services in the pilot |
+| --- | --- |
+| Admission & Registration Section | Freshman admission and PUPCET application |
+| Office of Student Services | New ID, lost ID replacement, and Group 4's Excuse Letter Request |
+| Registrar | Leave of absence and certifications |
+| Administrative Office | Reservation of campus facilities |
+| Academic Office | Changing or adding a subject and applying for an overload |
+| Accounting Office | General clearance |
+| Clinic | Emergency and non-emergency consultation |
+
+## How the site works
+
+The site uses HTML, CSS, and vanilla JavaScript. The browser reads procedures from `data/guides.json` and partner destinations from `data/links.json`. Collaborators can update an office procedure or fix a link through GitHub without changing the page layout. The printable QR poster points to the permanent homepage so the same poster can serve future guide revisions.
 
 ## Run the manual
 
@@ -29,8 +55,8 @@ Open [team preview](http://localhost:3000/?preview=true) to review all 11 entrie
 
 ## Deploy to GitHub Pages
 
-1. Create a free public GitHub repository under the team's permanent owner and repository name. Add the student editors as collaborators under Settings.
-2. Upload the **contents** of this project folder to the root of the main branch. Confirm that index.html is beside the data, css and js folders. Include .gitignore.
+1. In this repository, add the student editors as collaborators under Settings.
+2. Confirm that `index.html` and the `data`, `css`, and `js` folders are at the root of the main branch.
 3. Open Settings → Pages. Under Build and deployment, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 4. Wait for Pages to report a successful deployment. Open the HTTPS site URL shown under Settings → Pages and check the public page and team preview.
 5. Copy that exact permanent homepage URL, including the repository path and trailing slash, into `siteUrl` in data/links.json. For a permanent custom domain, finish DNS and HTTPS setup and test it before setting this value. Never enter a preview, IP address, temporary domain or short-lived redirect.
