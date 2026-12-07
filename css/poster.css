@@ -1,0 +1,46 @@
+.poster {
+  max-width: 600px;
+  margin: 24px auto;
+  text-align: center;
+  padding: 36px 6%;
+  border-top: 12px solid var(--maroon);
+  border-bottom: 8px solid var(--gold);
+  background: var(--light);
+}
+.poster h1 {
+  font-size: clamp(2rem, 8vw, 4.2rem);
+}
+#code {
+  max-width: 240px;
+  margin: 24px auto;
+  padding: 0;
+  background: white;
+  color: #555;
+}
+#code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#fallback {
+  overflow-wrap: anywhere;
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+  .poster {
+    margin: 0 auto;
+    max-width: none;
+    padding: 15mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #poster-print {
+    display: none;
+  }
+  #code {
+    width: 56mm;
+  }
+}

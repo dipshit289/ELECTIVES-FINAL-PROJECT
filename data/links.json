@@ -1,0 +1,22 @@
+{
+  "siteUrl": null,
+  "feedback": { "label": "Feedback", "url": null, "ready": false },
+  "appointment": {
+    "label": "Book Appointment",
+    "system": "IS-QUEUEffice · Group 1",
+    "url": "https://appointment.example.invalid/",
+    "ready": false
+  },
+  "tracking": {
+    "label": "Track Request",
+    "system": "Doc-Track · Group 5",
+    "url": "https://tracking.example.invalid/",
+    "ready": false
+  },
+  "lostFound": {
+    "label": "Lost & Found",
+    "system": "Lost & Found · Group 3",
+    "url": "https://lost-found.example.invalid/",
+    "ready": false
+  }
+}

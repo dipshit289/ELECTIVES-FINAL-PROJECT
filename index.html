@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#7A0000" />
+    <title>SINTA COMPASS | PUP Santa Maria</title>
+    <link rel="icon" href="images/pup-seal.png" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script defer src="js/app.js"></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#directory">Skip to service guides</a>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="#home"
+          ><img
+            src="images/pup-seal.png"
+            alt="Polytechnic University of the Philippines seal"
+            width="48"
+            height="48"
+          /><span
+            ><strong>SINTA COMPASS</strong
+            ><small
+              >Centralized Online Manual for Procedures and Student
+              Services</small
+            ></span
+          ></a
+        ><span class="campus">PUP Santa Maria, Bulacan</span>
+      </div>
+      <div class="navband">
+        <div class="wrap">
+          <button id="menu" aria-expanded="false" aria-controls="nav">
+            ☰ &nbsp; Menu
+          </button>
+          <nav id="nav" aria-label="Main navigation">
+            <a href="#home">Home</a><a href="#directory">Service Guides</a
+            ><span data-partner="appointment"></span
+            ><span data-partner="tracking"></span
+            ><span data-partner="lostFound"></span>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="preview" class="notice" hidden>
+        Team preview · Includes guides awaiting office approval.
+      </p>
+      <section class="hero">
+        <div>
+          <p class="eyebrow"><i></i> Student service manual</p>
+          <h1>Scan once,<br /><em>find everything.</em></h1>
+          <p>
+            Streamlining campus services through a centralized digital guide.
+          </p>
+        </div>
+        <div class="map" aria-hidden="true">
+          <div class="dial">
+            <b>N</b><b>E</b><b>S</b><b>W</b>
+            <div class="rose"></div>
+          </div>
+        </div>
+      </section>
+      <section class="finder" aria-labelledby="search-heading">
+        <h2 id="search-heading">Search campus service procedures</h2>
+        <form id="searchform" role="search">
+          <div class="inputwrap">
+            <i class="glass" aria-hidden="true"></i
+            ><input
+              type="search"
+              id="query"
+              aria-label="Search campus service procedures"
+              placeholder="Search transactions (e.g., ACE Form)"
+            />
+          </div>
+          <button class="primary">Search</button>
+        </form>
+        <div class="filters">
+          <span>Filter office</span>
+          <div id="chips" role="group" aria-label="Filter office"></div>
+        </div>
+      </section>
+      <div class="columns">
+        <div>
+          <section id="quick" hidden>
+            <h2>Quick access</h2>
+            <div id="quick-links"></div>
+          </section>
+          <section id="directory" aria-labelledby="guides-heading">
+            <div class="sectionhead">
+              <h2 id="guides-heading">Available service guides</h2>
+              <output id="count" aria-live="polite"></output>
+            </div>
+            <p class="hint">Select a service to read the steps.</p>
+            <div id="list"></div>
+            <p id="empty" class="empty" role="status">
+              Loading service guides…
+            </p>
+            <noscript
+              >Enable JavaScript to search and read the guides.</noscript
+            >
+          </section>
+        </div>
+        <aside>
+          <section class="how">
+            <p class="eyebrow"><i></i> Using the manual</p>
+            <h2>Scan, search, read.</h2>
+            <ol>
+              <li><strong>Scan</strong>Open the campus QR code.</li>
+              <li><strong>Search</strong>Find a service by name or office.</li>
+              <li><strong>Read</strong>Follow the guide step by step.</li>
+            </ol>
+          </section>
+          <section class="partners" id="partners">
+            <h2>Partner systems</h2>
+            <p>
+              This button leads to a system managed by another group/office.
+            </p>
+            <div id="partner-list"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <strong>SINTA COMPASS</strong>
+        <p>PUP Santa Maria, Bulacan · BSIT pilot · © 2026 Group 2</p>
+        <div class="footlinks">
+          <a
+            href="https://www.pup.edu.ph/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >PUP Official Website
+            <span class="external-icon" aria-hidden="true">↗</span></a
+          ><a href="#terms">Terms of Use</a><span id="feedback"></span>
+        </div>
+        <details id="terms">
+          <summary>Terms of Use and privacy</summary>
+          <p>
+            This manual provides procedural guidance. The responsible office
+            confirms current requirements. Partner offices manage transactions
+            and their own privacy notices.
+          </p>
+          <p>
+            Under RA 10173, the manual collects no sensitive student data.
+            Anonymous counting is off. If enabled, only guide views, partner
+            clicks and recognized anonymous search terms may be counted.
+          </p>
+        </details>
+        <p id="verified"></p>
+      </div>
+    </footer>
+  </body>
+</html>

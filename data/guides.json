@@ -1,0 +1,309 @@
+[
+  {
+    "id": "freshman-admission",
+    "title": "Freshman Admission / PUPCET Application",
+    "office": "Admission & Registration Section",
+    "audience": "[NEEDS CONFIRMATION]",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": ["[NEEDS CONFIRMATION]"],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "[NEEDS CONFIRMATION]",
+    "steps": ["Content pending office validation"],
+    "warnings": ["[NEEDS CONFIRMATION]"],
+    "redirects": [],
+    "contributedBy": "",
+    "status": "draft",
+    "priority": 100,
+    "keywords": ["entrance exam", "admissions"],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "new-id",
+    "title": "Application for New ID",
+    "office": "Office of Student Services (OSS)",
+    "audience": "Students applying for a new identification card.",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": [
+      "Application for New Identification Card form",
+      "Files with your e-signature. [NEEDS CONFIRMATION] Ask OSS for the full file list."
+    ],
+    "price": "Free",
+    "processingTime": "[NEEDS CONFIRMATION]",
+    "steps": [
+      "Get the upload folder from your section.",
+      "Upload your files one at a time with your e-signature.",
+      "Fill out the Application for New Identification Card form."
+    ],
+    "warnings": ["[NEEDS CONFIRMATION]"],
+    "redirects": [],
+    "contributedBy": "",
+    "status": "for review",
+    "priority": 100,
+    "keywords": ["student card", "identification"],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "lost-id-replacement",
+    "title": "Lost ID Replacement",
+    "office": "Office of Student Services (OSS)",
+    "audience": "Students replacing a lost identification card.",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": [
+      "PUP Sinta ticket",
+      "Application for Duplicate Copy of Lost Identification Card (ID) form"
+    ],
+    "price": "₱150",
+    "processingTime": "OSS encoding takes about 5 minutes. PUP Main has no estimated printing time.",
+    "steps": [
+      "Get a ticket in PUP Sinta.",
+      "Complete the duplicate ID form from OSS.",
+      "Use the upload folder provided by OSS."
+    ],
+    "warnings": [
+      "[NEEDS CONFIRMATION] Campus issues a temporary ID while PUP Main processes the official ID. Confirm this arrangement with OSS.",
+      "If you lost the temporary ID, OSS requires a “statement of lost” to claim the official ID. [NEEDS CONFIRMATION] Ask OSS what the statement must contain."
+    ],
+    "redirects": [
+      {
+        "label": "Lost & Found",
+        "linkKey": "lostFound"
+      }
+    ],
+    "contributedBy": "",
+    "status": "for review",
+    "priority": 100,
+    "keywords": ["missing card", "duplicate"],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "excuse-letter",
+    "title": "Excuse Letter Request",
+    "office": "Office of Student Services (OSS)",
+    "audience": "[NEEDS CONFIRMATION]",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": ["[NEEDS CONFIRMATION]"],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "[NEEDS CONFIRMATION]",
+    "steps": ["Content pending office validation"],
+    "warnings": ["[NEEDS CONFIRMATION]"],
+    "redirects": [],
+    "contributedBy": "Group 4",
+    "status": "draft",
+    "priority": 100,
+    "keywords": [],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "leave-of-absence",
+    "title": "Leave of Absence (LOA)",
+    "office": "Registrar",
+    "audience": "Students applying for a break from their studies.",
+    "prerequisites": [
+      "You must usually be unenrolled this semester. See the exceptions below."
+    ],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": [
+      "At least one year of residency in Santa Maria.",
+      "A letter to the Director through the designated reviewing officer. Ask for the sample format."
+    ],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "Citizen’s Charter estimate: 2 working days, 7 hours and 40 minutes.",
+    "steps": [
+      "Prepare your letter for the Office of the Director. The Admission Registration Office is also involved.",
+      "Get the Director’s approval first.",
+      "The reviewing officer forwards the approved request to PUP Main for tagging.",
+      "Check that the leave appears in PUPSIS."
+    ],
+    "warnings": [
+      "Leave is valid for one year.",
+      "If already enrolled, you may apply for health or financial reasons. Explain your situation in the letter."
+    ],
+    "redirects": [
+      {
+        "label": "Book an Appointment",
+        "linkKey": "appointment"
+      },
+      {
+        "label": "Track Request",
+        "linkKey": "tracking"
+      }
+    ],
+    "contributedBy": "",
+    "status": "for review",
+    "priority": 100,
+    "keywords": ["LOA", "leave"],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "certifications",
+    "title": "Certifications (Grades, GWA, Bonafide, Certified True Copy)",
+    "office": "Registrar",
+    "audience": "[NEEDS CONFIRMATION]",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": ["[NEEDS CONFIRMATION]"],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "[NEEDS CONFIRMATION]",
+    "steps": ["Content pending office validation"],
+    "warnings": ["[NEEDS CONFIRMATION]"],
+    "redirects": [
+      {
+        "label": "Book an Appointment",
+        "linkKey": "appointment"
+      },
+      {
+        "label": "Track Request",
+        "linkKey": "tracking"
+      }
+    ],
+    "contributedBy": "",
+    "status": "draft",
+    "priority": 100,
+    "keywords": [],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "facility-reservation",
+    "title": "Request for Reservation of Campus Facilities",
+    "office": "Administrative Office",
+    "audience": "[NEEDS CONFIRMATION]",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "Sir Joey Tigas, Facility Management Officer",
+    "requirements": ["[NEEDS CONFIRMATION]"],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "[NEEDS CONFIRMATION]",
+    "steps": ["Content pending office validation"],
+    "warnings": ["[NEEDS CONFIRMATION]"],
+    "redirects": [],
+    "contributedBy": "",
+    "status": "draft",
+    "priority": 100,
+    "keywords": [],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "change-subject",
+    "title": "Changing/Adding Subject",
+    "office": "Academic Office",
+    "audience": "[NEEDS CONFIRMATION]",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "Ms. Merbert “Ambeth” Rose H. Casimiro",
+    "requirements": [
+      "Certificate of Registration (COR)",
+      "Application for Change of Enrollment (ACE) form from PUPSIS"
+    ],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "The branch can process the request directly. [NEEDS CONFIRMATION] Ask for the current turnaround time.",
+    "steps": [
+      "Download the ACE form from PUPSIS.",
+      "Prepare your COR and completed ACE form for the Academic Office during the adjustment period."
+    ],
+    "warnings": ["Apply during the adjustment period only (about one month)."],
+    "redirects": [],
+    "contributedBy": "",
+    "status": "for review",
+    "priority": 100,
+    "keywords": ["ACE Form", "change schedule", "enrollment"],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "overload",
+    "title": "Overload of Subjects",
+    "office": "Academic Office",
+    "audience": "Graduating students with back subjects.",
+    "prerequisites": ["Apply during the adjustment period."],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "Ms. Merbert “Ambeth” Rose H. Casimiro",
+    "requirements": ["COR", "Overload form", "ACE form for adding subjects"],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "Branch processing for up to 6 units is usually quick. For 9 units, timing depends on Main.",
+    "steps": [
+      "Prepare the forms for the Academic Office during the adjustment period.",
+      "The branch can process up to 6 units. A 9-unit overload requires approval from PUP Main.",
+      "Check that the approved change appears in PUPSIS."
+    ],
+    "warnings": ["Processing may continue after the adjustment period."],
+    "redirects": [],
+    "contributedBy": "",
+    "status": "for review",
+    "priority": 100,
+    "keywords": ["graduating", "units"],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "general-clearance",
+    "title": "Application for General Clearance",
+    "office": "Accounting Office",
+    "audience": "[NEEDS CONFIRMATION]",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": ["[NEEDS CONFIRMATION]"],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "[NEEDS CONFIRMATION]",
+    "steps": ["Content pending office validation"],
+    "warnings": ["[NEEDS CONFIRMATION]"],
+    "redirects": [],
+    "contributedBy": "",
+    "status": "draft",
+    "priority": 100,
+    "keywords": [],
+    "lastVerified": null,
+    "approvedBy": null
+  },
+  {
+    "id": "clinic-consultation",
+    "title": "Clinic Consultation",
+    "office": "Clinic",
+    "audience": "Students seeking emergency or non-emergency care.",
+    "prerequisites": ["[NEEDS CONFIRMATION]"],
+    "location": "[NEEDS CONFIRMATION]",
+    "personToLookFor": "[NEEDS CONFIRMATION]",
+    "requirements": ["[NEEDS CONFIRMATION]"],
+    "price": "[NEEDS CONFIRMATION]",
+    "processingTime": "[NEEDS CONFIRMATION]",
+    "steps": [
+      "For a non-emergency, get a PUP Sinta ticket first.",
+      "At the clinic, complete the student information and concern forms in the logbook.",
+      "For an emergency, seek immediate help. Clinic staff provide first aid and contact parents. Complete the ticket afterward."
+    ],
+    "warnings": [
+      "Routine services include blood pressure checks and medicines for pain, colds, coughs and allergies. Ask clinic staff what is appropriate.",
+      "[NEEDS CONFIRMATION] Clinic staff should verify the ambulance and family notification procedure for severe emergencies. Do not delay emergency care for paperwork."
+    ],
+    "redirects": [],
+    "contributedBy": "",
+    "status": "for review",
+    "priority": 100,
+    "keywords": [
+      "medicine",
+      "paracetamol",
+      "blood pressure",
+      "emergency",
+      "consultation"
+    ],
+    "lastVerified": null,
+    "approvedBy": null
+  }
+]
