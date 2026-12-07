@@ -1,0 +1,13 @@
+{% macro dest(d) -%}
+{%- if d.usable -%}
+<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer">{{ d.name }}<span class="external-icon" aria-hidden="true">↗</span>{% if d.full %}<small>{{ d.system }}</small>{% endif %}</a>
+{%- else -%}
+<button class="pending" disabled title="Link pending" aria-label="{{ d.name }} — link pending">{{ d.name }}{% if d.full %}<small>{{ [d.system, "Link pending"]|select|join(" · ") }}</small>{% else %}<small> · Pending</small>{% endif %}</button>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro field(label, value, ordered=false) -%}
+<h4>{{ label }}</h4>
+{% if value is string %}<p>{{ value }}</p>
+{% else %}{% set tag = 'ol' if ordered else 'ul' %}<{{ tag }}>{% for line in value %}<li>{{ line }}</li>{% endfor %}</{{ tag }}>{% endif %}
+{%- endmacro %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Poster · Student Manual{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='poster.css') }}">{% endblock %}
+{% block content %}
+<article class="poster">
+  <h1>Scan for the Student Manual</h1>
+  <div id="code" {% if svg %}role="img" aria-label="QR code linking to the Student Manual"{% endif %}>{{ svg|safe if svg }}</div>
+  <p id="fallback">{% if url %}{{ url }}{% else %}Poster draft. Set the permanent HTTPS address in data/links.json before printing.{% endif %}</p>
+  <button class="print" id="poster-print" onclick="window.print()" {{ 'disabled' if not svg }}>Print poster</button>
+</article>
+{% endblock %}

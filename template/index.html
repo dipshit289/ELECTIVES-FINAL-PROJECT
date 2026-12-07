@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "_macros.html" import dest, field %}
+{% block content %}
+{% if preview %}<p class="notice" id="preview">Preview mode: unapproved guides are visible.</p>{% endif %}
+
+<section class="hero">
+  <div>
+    <p class="eyebrow"><i></i>Student manual</p>
+    <h1>Find your <em>guide</em></h1>
+    <p>Requirements, steps and fees for common school processes.</p>
+  </div>
+  <div class="map" aria-hidden="true"><div class="dial"><b>N</b><b>E</b><b>S</b><b>W</b><div class="rose"></div></div></div>
+</section>
+
+{% if guides %}
+<section class="finder" aria-labelledby="finder-heading">
+  <h2 id="finder-heading">What do you need help with?</h2>
+  <form id="searchform" method="get" action="{{ url_for('index') }}#directory" role="search">
+    {% if preview %}<input type="hidden" name="preview" value="true">{% endif %}
+    <label class="inputwrap"><span class="glass" aria-hidden="true"></span>
+      <input id="query" name="q" type="search" value="{{ query }}" placeholder="Search, e.g. enrollment" autocomplete="off" aria-label="Search guides">
+    </label>
+    <button class="primary" type="submit">Search</button>
+  </form>
+  <div class="filters">
+    <span class="desktop-label">Office:</span>
+    <label for="office-select">Filter by office</label>
+    <select id="office-select" name="office" form="searchform" onchange="this.form.submit()">
+      <option value="">All offices</option>
+      {% for o in offices %}<option value="{{ o }}" {{ 'selected' if o == office }}>{{ o }}</option>{% endfor %}
+    </select>
+    <div id="chips">
+      {% for o in [''] + offices %}
+        <button type="submit" form="searchform" name="office" value="{{ o }}" aria-pressed="{{ 'true' if o == office else 'false' }}">{{ short.get(o, o or 'All offices') }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% if filtering %}<a id="reset" href="{{ url_for('index', preview='true' if preview else None) }}#directory">Clear search</a>{% endif %}
+</section>
+{% endif %}
+
+<div class="columns">
+  <section id="directory" aria-labelledby="{{ 'dir-heading' if guides else 'office-heading' }}">
+  {% if not guides %}
+    <div id="office-index">
+      <h2 id="office-heading">Offices</h2>
+      <p>Guides are awaiting office approval. For now, ask the office directly.</p>
+      <ul id="office-names">{% for name in offices %}<li>{{ name }}</li>{% endfor %}</ul>
+    </div>
+  {% else %}
+    {% if not filtering %}
+    <div id="quick"><div id="quick-links">{% for g in guides[:3] %}<a href="#{{ g.id }}">{{ g.title }} →</a>{% endfor %}</div></div>
+    {% endif %}
+    <div class="sectionhead"><h2 id="dir-heading">Guides</h2><output id="count" aria-label="{{ matches|length }} guides">{{ matches|length }}</output></div>
+    {% if matches %}<p class="hint">Select a guide to see its steps.</p>{% endif %}
+
+    <div id="list">
+    {% for g in matches %}
+      <article class="guide" id="{{ g.id }}">
+        <h3><button class="toggle" aria-expanded="false" aria-controls="steps-{{ g.id }}">
+          <span class="glyph" aria-hidden="true">≣</span>
+          <span><strong>{{ g.title }}</strong><span class="tag">{{ g.office }}</span>{% if preview %}<small class="review-status">{{ g.status }}</small>{% endif %}</span>
+          <span class="arrow" aria-hidden="true">+</span>
+        </button></h3>
+        <div class="panel" id="steps-{{ g.id }}" hidden>
+          {{ field("Who is this for", g.audience) }}
+          {{ field("Prerequisites", g.prerequisites) }}
+          {{ field("Location", g.location) }}
+          {{ field("Person to look for", g.personToLookFor) }}
+          {{ field("Requirements checklist", g.requirements) }}
+          {{ field("Fees and processing time", "Price: " ~ g.price) }}
+          <p>Processing time: {{ g.processingTime }}</p>
+          {{ field("Step-by-step process", g.steps, true) }}
+          <div class="warning">{{ field("Important reminders", g.warnings) }}</div>
+          {% if g.redirects %}
+            <h4>Partner systems</h4>
+            <p class="small">This button leads to a system managed by another group/office.</p>
+            {% for r in g.redirects %}{{ dest(dest_fn(r.linkKey, r.label)) }}{% endfor %}
+          {% endif %}
+          {% if g.contributedBy %}{{ field("Contributed by", g.contributedBy) }}{% endif %}
+          {{ field("Validation", "Status: " ~ g.status ~ " · Last verified: " ~ (g.lastVerified or "Pending") ~ " · Approving office: " ~ (g.approvedBy or "Pending")) }}
+          <button class="print" onclick="window.print()">Print this guide</button>
+          <a class="small-link" href="#{{ g.id }}">Guide link</a>
+          <div class="sign">Office signature: ____________________   Date: ______________</div>
+        </div>
+      </article>
+    {% endfor %}
+    </div>
+    {% if not matches %}<p id="empty" class="empty">No guide found. Try another keyword or ask the office directly.</p>{% endif %}
+  {% endif %}
+  </section>
+
+  <aside>
+    <section class="how">
+      <p class="eyebrow"><i></i>How it works</p>
+      <h2>Using this manual</h2>
+      <ol>
+        <li><strong>Search or pick an office</strong>Find the process you need.</li>
+        <li><strong>Open the guide</strong>Check requirements, fees and steps.</li>
+        <li><strong>Print or follow the link</strong>Bring the printout to the office.</li>
+      </ol>
+    </section>
+    <section class="partners">
+      <h2>Partner systems</h2>
+      <p>These lead to systems managed by another group/office.</p>
+      {% for p in partners %}{{ dest(p) }}{% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

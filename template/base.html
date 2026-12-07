@@ -1,0 +1,45 @@
+{% from "_macros.html" import dest %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Manual{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span><strong>STUDENT MANUAL</strong><small>Step-by-step guides for school offices</small></span>
+    </a>
+    <span class="campus">Your campus name</span>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+  <div class="navband"><div class="wrap">
+    <nav id="nav">
+      <a href="{{ url_for('index') }}#directory">Guides</a>
+      {% for p in nav_links %}{{ dest(p) }}{% endfor %}
+    </nav>
+  </div></div>
+</header>
+
+<main class="wrap" id="main">{% block content %}{% endblock %}</main>
+
+<footer>
+  <div class="wrap">
+    <strong>STUDENT MANUAL</strong>
+    <p id="verified">Content last verified: {{ verified }}</p>
+    <div class="footlinks">
+      <span id="feedback">{{ dest(feedback) }}</span>
+      <a href="{{ url_for('poster') }}">Poster</a>
+      <a href="#terms">Terms</a>
+    </div>
+    <details id="terms"><summary>Terms of use</summary><p>Add your terms text here.</p></details>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
