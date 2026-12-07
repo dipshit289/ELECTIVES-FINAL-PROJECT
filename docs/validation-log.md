@@ -14,4 +14,4 @@ Add a row for each revision. Keep signed sheets in team-controlled storage. Link
 | Changing/Adding Subject | Academic Office | | | | |
 | Overload of Subjects | Academic Office | | | | |
 | Application for General Clearance | Accounting Office | | | | |
-| Clinic Consultation | Clinic | | | | |
+| Clinic Consultation (Non-Emergency and Emergency) | Clinic | | | | |

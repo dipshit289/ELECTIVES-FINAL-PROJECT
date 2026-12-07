@@ -40,7 +40,7 @@ Use one object per service in the JSON array. Double-quote text and field names.
 | steps | Ordered array, one action per entry. |
 | warnings | Array of office reminders, exceptions and deadlines. |
 | redirects | Array such as [{"label":"Book an Appointment","linkKey":"appointment"}]. Use a key in links.json. |
-| contributedBy | Source group, or an empty string. |
+| contributedBy | Guide contributor (person or group), or an empty string. |
 | status | draft, for review, or approved. Only approved guides appear in the normal directory. |
 | priority | Number. Smaller numbers appear first. The first three visible guides get quick-access cards. Equal values keep file order. |
 | keywords | Array of student search terms and abbreviations. Avoid personal information. |

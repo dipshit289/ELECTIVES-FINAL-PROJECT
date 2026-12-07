@@ -1,7 +1,7 @@
 # BSIT pilot pre-launch checklist
 
 - [ ] Obtain missing office details, including the meaning of “statement of lost.” Confirm clinic emergency wording with clinic staff.
-- [ ] Obtain Group 4's Excuse Letter guide and retain its contributor credit.
+- [ ] Complete Group 2's Excuse Letter guide and obtain OSS approval.
 - [ ] Have the grammarian review every guide.
 - [ ] Print each completed guide, obtain office signatures, record evidence in the validation log, and enter verified dates and approving offices.
 - [ ] Confirm only signed guides appear in the public listing, search, quick access and deep links.

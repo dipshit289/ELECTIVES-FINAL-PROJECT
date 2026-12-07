@@ -149,7 +149,7 @@ function makeCard(g) {
   glyph.setAttribute("aria-hidden", "true");
   const text = el("span");
   text.append(el("strong", g.title), el("span", g.office, "tag"));
-  if (preview) text.append(el("small", " · " + g.status));
+  if (preview) text.append(el("small", g.status, "review-status"));
   const arrow = el("span", "+", "arrow");
   arrow.setAttribute("aria-hidden", "true");
   button.append(glyph, text, arrow);
@@ -169,16 +169,23 @@ function render() {
         .toLowerCase()
         .includes(query),
   );
+  $("#quick").hidden = !guides.length || Boolean(query || office);
+  $("#reset").hidden = !query && !office;
+  $(".hint").hidden = matches.length === 0;
+  $("#office-select").value = office;
   $("#list").replaceChildren(...matches.map(makeCard));
   $("#count").textContent = String(matches.length);
   $("#count").setAttribute("aria-label", matches.length + " guides");
-  $("#empty").hidden = matches.length > 0;
+  $("#empty").hidden = matches.length > 0 || !guides.length;
   $("#empty").textContent =
     !guides.length && !query && !office
       ? "Guides are awaiting office approval. For now, ask the office directly."
       : "No guide found. Try another keyword or ask the office directly.";
   for (const chip of $("#chips").children)
     chip.setAttribute("aria-pressed", String(chip.value === office));
+  if (activeId && location.hash === "#" + activeId) {
+    history.replaceState(null, "", "#directory");
+  }
   openGuide("", false);
 }
 function followHash() {
@@ -203,13 +210,30 @@ async function start() {
     .filter((g) => preview || g.status === "approved")
     .sort((a, b) => a.priority - b.priority);
   $("#preview").hidden = !preview;
-  for (const name of ["", ...new Set(all.map((g) => g.office))]) {
+  const offices = [...new Set(all.map((g) => g.office))];
+  if (!guides.length) {
+    $(".finder").hidden = true;
+    $("#office-index").hidden = false;
+    $("#office-names").append(...offices.map(name => el("li", name)));
+    $("#directory").prepend($("#office-index"));
+    $("#directory").setAttribute("aria-labelledby", "office-heading");
+    $(".sectionhead").hidden = true;
+  }
+  function filterOffice(name) {
+    office = name;
+    render();
+  }
+  $("#office-select").onchange = event => filterOffice(event.target.value);
+  $("#reset").onclick = () => {
+    $("#query").value = "";
+    filterOffice("");
+    $("#query").focus();
+  };
+  for (const name of ["", ...offices]) {
+    $("#office-select").add(new Option(name || "All offices", name));
     const chip = el("button", shortNames[name] || name || "All offices");
     chip.value = name;
-    chip.onclick = () => {
-      office = name;
-      render();
-    };
+    chip.onclick = () => filterOffice(name);
     $("#chips").append(chip);
   }
   for (const slot of document.querySelectorAll("[data-partner]")) {

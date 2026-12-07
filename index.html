@@ -70,15 +70,22 @@
               type="search"
               id="query"
               aria-label="Search campus service procedures"
-              placeholder="Search transactions (e.g., ACE Form)"
+              placeholder="Try ACE form or lost ID"
             />
           </div>
           <button class="primary">Search</button>
         </form>
         <div class="filters">
-          <span>Filter office</span>
+          <span class="desktop-label">Filter by office</span>
+          <label for="office-select">Filter by office</label>
+          <select id="office-select"></select>
           <div id="chips" role="group" aria-label="Filter office"></div>
         </div>
+      </section>
+      <section id="office-index" class="finder" hidden aria-labelledby="office-heading">
+        <h2 id="office-heading">Campus offices</h2>
+        <p>Guides are awaiting office approval. For current requirements, contact the office that handles your request.</p>
+        <ul id="office-names"></ul>
       </section>
       <div class="columns">
         <div>
@@ -96,6 +103,7 @@
             <p id="empty" class="empty" role="status">
               Loading service guides…
             </p>
+            <button id="reset" type="button" hidden>Clear search and filters</button>
             <noscript
               >Enable JavaScript to search and read the guides.</noscript
             >
