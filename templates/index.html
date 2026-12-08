@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#7A0000" />
     <title>SINTA COMPASS | PUP Santa Maria</title>
-    <link rel="icon" href="images/pup-seal.png" />
-    <link rel="stylesheet" href="css/site.css" />
-    <script defer src="js/app.js"></script>
+    <link rel="icon" href="{{ url_for('static', filename='images/pup-seal.png') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}" />
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
   </head>
-  <body id="home">
+  <body id="home" data-preview="{{ 'true' if preview else 'false' }}">
     <a class="skip" href="#directory">Skip to service guides</a>
     <header>
       <div class="wrap mast">
         <a class="brand" href="#home"
           ><img
-            src="images/pup-seal.png"
+            src="{{ url_for('static', filename='images/pup-seal.png') }}"
             alt="Polytechnic University of the Philippines seal"
             width="48"
             height="48"

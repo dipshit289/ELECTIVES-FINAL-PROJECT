@@ -1,6 +1,6 @@
 "use strict";
 const $ = (selector) => document.querySelector(selector);
-const preview = new URLSearchParams(location.search).get("preview") === "true";
+const preview = document.body.dataset.preview === "true";
 let guides = [],
   links = {},
   office = "",
@@ -22,7 +22,7 @@ function el(tag, text, cls) {
   return node;
 }
 async function readJSON(file) {
-  const response = await fetch("data/" + file);
+  const response = await fetch("api/" + file);
   if (!response.ok) throw Error("Could not load " + file);
   return response.json();
 }
@@ -201,16 +201,16 @@ function followHash() {
   document.getElementById(id).scrollIntoView();
 }
 async function start() {
-  const [all, config] = await Promise.all([
-    readJSON("guides.json"),
-    readJSON("links.json"),
+  const [all, config, offices] = await Promise.all([
+    readJSON(preview ? "guides?preview=true" : "guides"),
+    readJSON("links"),
+    readJSON("offices"),
   ]);
   links = config;
   guides = all
     .filter((g) => preview || g.status === "approved")
     .sort((a, b) => a.priority - b.priority);
   $("#preview").hidden = !preview;
-  const offices = [...new Set(all.map((g) => g.office))];
   if (!guides.length) {
     $(".finder").hidden = true;
     $("#office-index").hidden = false;
