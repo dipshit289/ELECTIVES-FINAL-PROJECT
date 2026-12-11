@@ -19,7 +19,7 @@ The seed collection covers 11 services across seven offices. Six entries contain
 | Admission & Registration Section | Freshman admission and PUPCET application |
 | Office of Student Services | New ID, lost ID replacement, and Group 2's Excuse Letter Request |
 | Registrar | Leave of absence and certifications |
-| Administrative Office | Reservation of campus facilities (Sharlene) |
+| Administrative Office | Reservation of campus facilities |
 | Academic Office | Changing or adding a subject and applying for an overload |
 | Accounting Office | General clearance |
 | Clinic | Emergency and non-emergency consultation |
